@@ -11,7 +11,7 @@ and a run-accounting report.
 | `warehouse/` | dbt + DuckDB project: staging, intermediate, core (dimensions and facts) and mart models, 554 data tests. See `warehouse/README.md` |
 | `dashboard/` | `build_dashboard.py`: one static page (`site/index.html`) and the standalone plateau chart (`site/plateau.html`) |
 | `reports/` | `build_run_accounting.py`: project-only tokens and time per phase, as Markdown |
-| `studies/` | Frozen harnesses for the reliability and position-bias studies (not yet run) |
+| `studies/` | Two critic studies, run 2026-10-09: repeatability of the editor critic and position bias of the A/B judge. Harness, raw results and write-ups. See `studies/README.md` |
 
 Numbers on this page are from the ingest run of **2026-10-09 03:16 EDT** (versions v1 to v28) (the transcript is live,
 so a re-run picks up more). `data/raw/_reconciliation.txt` has the exact figures of the latest

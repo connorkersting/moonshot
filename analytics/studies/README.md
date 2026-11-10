@@ -10,7 +10,9 @@ Written 2026-10-07. Everything below describes the harness as built on that date
 limits are in `s1/RESULTS.md` and `s2/RESULTS.md`. Raw critic output is in `s1/results/` and `s2/results/`.
 `run_log.csv` records each call (model alias, batch, tokens, duration), and `run_audit.csv` lists the resolved
 model and the tool calls made outside the critic's own folder (none). The sentence above, "No critic or judge has
-been run", describes the harness as frozen.
+been run", describes the harness as frozen. The "How to run" section names the machine the studies ran on; on another
+machine use any Python with Pillow, numpy and pandas. A re-run through the `fable` alias after 2026-10 reaches a newer
+Fable model than the `claude-fable-5-1` measured here (see `s1/RESULTS.md`).
 
 ## Study 1: same-model repeatability of the editor critic
 

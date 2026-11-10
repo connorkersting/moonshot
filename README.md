@@ -25,7 +25,7 @@ between versions are noise ([critic studies](#how-far-to-trust-the-critic)).
 | Other critics' last pass | v22 for Codex (7.0) and the crowd (shareability 6.5, AI-slop 3.0, would-watch-to-end 6) |
 | Blind A/B, v22 on | v22 beat v21 4-0 (3 ties); v23 beat v22 5-0 (2); v24 beat v23 1-0 (6); v26 beat v25 3-0 (4); v28 vs v27: 7 ties, no regression, and the final review picks v28. v25 and v27 were adopted on the director's own pick |
 | Blind A/B, whole run | 161 section verdicts in 23 comparisons: the newer version won 39, lost 25, tied 97 |
-| Agent effort | 5,114 Claude requests (Opus 3,461, Sonnet 1,409, Fable 244), 107 subagents, 491 Codex requests (an upper bound), 99 human messages; 97% of the tokens are cache reads, so they measure context, not work |
+| Agent effort | 5,114 Claude requests (Opus 5.5 3,461, Sonnet 5.5 1,409, Fable 5.1 244), 107 subagents, 491 Codex requests (an upper bound), 99 human messages; 97% of the tokens are cache reads, so they measure context, not work |
 | Warehouse | dbt + DuckDB: 4 seeds, 48 models, 554 tests, PASS 605, WARN 1, ERROR 0 |
 | Media | NASA video, photos and audio (public domain) + Musopen public-domain recordings + Sonniss GDC 2024 sound effects (licensed, not in the repo); the pre-rendered 3D frames and scans are not in the repo (see `pipeline/ASSETS.md`) |
 
@@ -242,12 +242,15 @@ Two studies ran after the loop, on 2026-10-09. The code, raw results and write-u
 - **Study 2, position bias.** The blind A/B judge picked the top strip in 18 of 38 decisive calls
   (randomization p = 0.67): no position bias found.
 
+Built from v28 on 2026-10-09, after the loop: a 9:16 teaser, 15 s and 30 s cutdowns, and
+regenerated SRT/VTT captions. Like the trailer, they carry the licensed sound effects and are
+not in this repo.
+
 ## Not done
 
 - A viewer test with people (the kit exists; the director deferred it until after the 24 hours).
-- A vertical teaser, 15 and 30 second cutdowns and a poster.
+- A poster.
 - A rebuilt raw-vs-final video, a version-explorer page and a supercut from v28.
-- Captions: the SRT and VTT files were made on the v16 timeline and not regenerated.
 
 ## Licence
 

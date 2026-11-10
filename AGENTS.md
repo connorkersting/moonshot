@@ -35,6 +35,6 @@ checks pass, merging that PR needs no second ask.
 
 ## Environment
 Windows 11. Use `uv run` for the warehouse and the ingest, from `analytics/`. The study scripts
-need Pillow, numpy and pandas, which the uv environment lacks; the `py` launcher named in the
-study docs is not installed on this machine. The run's work and export folders are outside the
+also need Pillow, which the uv environment lacks; the `py` launcher named in the study docs is
+not installed on this machine. The run's work and export folders are outside the
 repo; `analytics/.env` (git-ignored) holds their paths.

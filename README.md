@@ -286,15 +286,12 @@ Two studies ran after the loop, on 2026-10-09. The code, raw results and write-u
   interval still allows a moderate bias either way, so this is not proof of no bias
   ([`s2/RESULTS.md`](analytics/studies/s2/RESULTS.md)).
 
-Built from v28 on 2026-10-09, after the loop: a 9:16 teaser, 15 s and 30 s cutdowns, and
-regenerated SRT/VTT captions. Like the trailer, they carry the licensed sound effects and are
-not in this repo.
-
 ## Not done
 
 - A viewer test with people (the kit exists; the director deferred it until after the 24 hours).
-- A poster.
+- A vertical teaser, 15 and 30 second cutdowns and a poster.
 - A rebuilt raw-vs-final video, a version-explorer page and a supercut from v28.
+- Captions: the SRT and VTT files were made on the v16 timeline and not regenerated.
 
 ## Licence
 

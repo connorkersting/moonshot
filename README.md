@@ -294,4 +294,10 @@ not in this repo.
 
 ## Licence
 
-Code and docs: MIT ([LICENSE](LICENSE)). Media is not included; see CREDITS.md.
+Code and docs: MIT ([LICENSE](LICENSE)). The MIT licence covers the code and documentation in
+this repository only. The footage, audio, music, sound effects and renders are not included: NASA
+material is public domain, the music is public-domain recordings fetched from Wikimedia Commons,
+and the Sonniss sound effects are under the Sonniss GDC licence (not redistributable). The
+images in `docs/` are included: stills and a GIF from the cut and its raw sources, and charts
+of the run. See
+[CREDITS.md](CREDITS.md).

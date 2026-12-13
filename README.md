@@ -30,8 +30,8 @@ Each number's source is named in the last column; bare file names are in `analyt
 | Final | v28, 87.5 s, 2,100 frames at 24 fps, 1920×1080, −13.8 LUFS, −1.5 dBTP; `BEST.json` (in the run's work folder, not in this repo) pinned the file by sha256 and git tag | `versions.csv` (v28 row: duration, loudness); [MAKING-OF.md](MAKING-OF.md) and `pipeline/loop/promote.py` (frames, size, frame rate); `_reconciliation.txt` checks the `BEST.json` hash |
 | Versions exported | 28 (v1–v28), none overwritten; 1 reverted after losing a blind A/B (v6); 4 not promoted (v8, v15, v16, v20) | `versions.csv`, `analytics/warehouse/seeds/version_outcomes.csv` |
 | Senior-editor critic (Fable), overall | **v1 5.0 → v28 9.5** (same critic, same rubric, one sitting, in its final review). Across the run, each review on its own scale: 5.5 (v1) → 8.0 (v14) → 8.5 (v20, v21) → 9.0 (v22) → 9.5 (v23, v24, v26 and v28; v25 and v27 had no editor review). Steps of 0.5 to 1.0 are within the critic's re-ask noise ([below](#how-far-to-trust-the-critic)) | `baseline_to_final.csv`, `critic_scores.csv` |
-| Final review (v28) | hook 8.5, pacing 8, variety 9, motion 9.5, type 9.5, colour 9.5, sound 8 (by structure, it can't hear), captions 8.5, story 9.5, overall 9.5; v28 better than v27 with no material regression, final pick v28 | `baseline_to_final.csv`; the verdict is in `analytics/warehouse/seeds/version_outcomes.csv` (v28 row) |
-| Honest ceiling | 9.5 on "would a top YouTube editor ship this"; **7.5 against a trailer house's own standard** | the v28 review, quoted in [MAKING-OF.md](MAKING-OF.md); the review file is not in this repo |
+| Final review (v28) | hook 8.5, pacing 8, variety 9, motion 9.5, type 9.5, colour 9.5, sound 8 (by structure, it can't hear), captions 8.5, story 9.5, overall 9.5; v28 better than v27 with no material regression, final pick v28 | [`analytics/data/reviews/v28_fable_editor.json`](analytics/data/reviews/v28_fable_editor.json); `baseline_to_final.csv`; `analytics/warehouse/seeds/version_outcomes.csv` (v28 row) |
+| Honest ceiling | 9.5 on "would a top YouTube editor ship this"; **7.5 against a trailer house's own standard** | the v28 review, `assessment` field: [`analytics/data/reviews/v28_fable_editor.json`](analytics/data/reviews/v28_fable_editor.json) |
 | Other critics' last pass | v22 for Codex (7.0) and the crowd (shareability 6.5, AI-slop 3.0, would-watch-to-end 6) | `critic_scores.csv` |
 | Blind A/B, v22 on | v22 beat v21 4-0 (3 ties); v23 beat v22 5-0 (2); v24 beat v23 1-0 (6); v26 beat v25 3-0 (4); v28 vs v27: 7 ties, no regression, and the final review picks v28. v25 and v27 were adopted on the director's own pick | `ab_votes.csv`, `analytics/warehouse/seeds/version_outcomes.csv` |
 | Blind A/B, whole run | 161 section verdicts in 23 comparisons: the newer version won 39, lost 25, tied 97 | `ab_votes.csv` |
@@ -41,8 +41,8 @@ Each number's source is named in the last column; bare file names are in `analyt
 
 ![Every critic's score per version, v1 to v28](docs/plateau_chart.png)
 
-**The ceiling, in the critic's own words.** Quoted from the final review, a file in the run's
-work folder that is not in this repo. It closes with: "v28 is a clean,
+**The ceiling, in the critic's own words.** Quoted from the final review, copied unchanged into
+[`analytics/data/reviews/`](analytics/data/reviews/README.md). It closes with: "v28 is a clean,
 disciplined piece that a top YouTube editor would ship and a documentary distributor would run as a
 teaser ... It is not yet trailer-house work, and the gap is specific." It names the gap: act 3 not
 cut to the track (0.38 of cuts land on a beat), sound design that ducks a public-domain recording

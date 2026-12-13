@@ -206,7 +206,12 @@ a build only needs RIFE to regenerate them.
    `$CRAFTWORK/inbox/moonshot/work/restore/`. The run used `craft_tools.restore audio` (RNNoise,
    EQ, compression), which isn't in this repo. Any decent speech cleanup at 48 kHz will do, but
    the levels will differ.
-5. Build and check (v28 shown; the version number is the argument):
+5. Restore the v24 audio master, `audio_v24/master_v24b.wav` in the work folder, which the v28
+   mix uses in place of a fresh mix. `build.py` checks its sha256 and sample count and stops if it
+   is missing or different. `pipeline/sound_v24b.py` rebuilds it from the mission audio, the
+   music and the Sonniss bundle, so only someone with the bundle can rebuild it, and the rebuilt
+   file has to match the pinned hash (`pipeline/ASSETS.md`).
+6. Build and check (v28 shown; the version number is the argument):
 
 ```bash
 python pipeline/build.py shots 28 && python pipeline/build.py dialog 28 && python pipeline/build.py music 28

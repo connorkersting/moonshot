@@ -8,30 +8,41 @@ that didn't build it, and a human director made the calls the critics couldn't. 
 re-scored three times, the editor critic agreed with itself at an ICC of only 0.38, so small score gains
 between versions are noise ([critic studies](#how-far-to-trust-the-critic)).
 
+The question: how far can a self-paced agent loop, judged by AI critics, take a trailer in 24
+hours, and how far can those critics be trusted? The trailer can't be rebuilt from a fresh clone,
+because the footage, the licensed sound effects and the renders are left out
+([Reproduce](#reproduce)). The reproducible part is the analytics warehouse: one dbt command
+rebuilds and tests the run's metrics from the CSVs committed here
+([Rebuild the warehouse](#rebuild-the-warehouse)).
+
 ![Contact sheet of the final cut, v28](docs/v28_contact_sheet.jpg)
 
-*The final cut (v28), one frame every 3.6 seconds, from the run's own QC contact sheet.*
+*The final cut (v28), one frame every 3.6 seconds, taken from the run's QC contact sheet (the QC
+record itself is in the run's work folder, not in this repo).*
 
 ## Result: v1 to v28
 
-| | |
-|---|---|
-| Run | 2026-10-07 02:43 to 2026-10-09 00:06 EDT, seven ledger segments adding up to 24 h 01 m of loop time |
-| Final | v28, 87.5 s, 2,100 frames at 24 fps, 1920×1080, −13.8 LUFS, −1.5 dBTP; `BEST.json` (in the run's work folder, not in this repo) pinned the file by sha256 and git tag |
-| Versions exported | 28 (v1–v28), none overwritten; 1 reverted after losing a blind A/B (v6); 4 not promoted (v8, v15, v16, v20) |
-| Senior-editor critic (Fable), overall | **v1 5.0 → v28 9.5** (same critic, same rubric, one sitting, in its final review). Across the run, each review on its own scale: 5.5 (v1) → 8.0 (v14) → 8.5 (v20, v21) → 9.0 (v22) → 9.5 (v23, v24, v26 and v28; v25 and v27 had no editor review). Steps of 0.5 to 1.0 are within the critic's re-ask noise ([below](#how-far-to-trust-the-critic)) |
-| Final review (v28) | hook 8.5, pacing 8, variety 9, motion 9.5, type 9.5, colour 9.5, sound 8 (by structure, it can't hear), captions 8.5, story 9.5, overall 9.5; v28 better than v27 with no material regression, final pick v28 |
-| Honest ceiling | 9.5 on "would a top YouTube editor ship this"; **7.5 against a trailer house's own standard** (see [MAKING-OF.md](MAKING-OF.md)) |
-| Other critics' last pass | v22 for Codex (7.0) and the crowd (shareability 6.5, AI-slop 3.0, would-watch-to-end 6) |
-| Blind A/B, v22 on | v22 beat v21 4-0 (3 ties); v23 beat v22 5-0 (2); v24 beat v23 1-0 (6); v26 beat v25 3-0 (4); v28 vs v27: 7 ties, no regression, and the final review picks v28. v25 and v27 were adopted on the director's own pick |
-| Blind A/B, whole run | 161 section verdicts in 23 comparisons: the newer version won 39, lost 25, tied 97 |
-| Agent effort | 5,114 Claude requests (Opus 3,461, Sonnet 1,409, Fable 244), 107 subagents, 491 Codex requests (an upper bound), 99 human messages; 97% of the tokens are cache reads, so they measure context, not work |
-| Warehouse | dbt + DuckDB: 4 seeds, 48 models, 554 tests, PASS 605, WARN 1, ERROR 0 |
-| Media | NASA video, photos and audio (public domain) + Musopen public-domain recordings + Sonniss GDC 2024 sound effects (licensed, not in the repo); the pre-rendered 3D frames and scans are not in the repo (see `pipeline/ASSETS.md`) |
+Each number's source is named in the last column; bare file names are in `analytics/data/raw/`.
+
+| | | Source |
+|---|---|---|
+| Run | 2026-10-07 02:43 to 2026-10-09 00:06 EDT, seven ledger segments adding up to 24 h 01 m of loop time | `loop_segments.csv` |
+| Final | v28, 87.5 s, 2,100 frames at 24 fps, 1920×1080, −13.8 LUFS, −1.5 dBTP; `BEST.json` (in the run's work folder, not in this repo) pinned the file by sha256 and git tag | `versions.csv` (v28 row: duration, loudness); [MAKING-OF.md](MAKING-OF.md) and `pipeline/loop/promote.py` (frames, size, frame rate); `_reconciliation.txt` checks the `BEST.json` hash |
+| Versions exported | 28 (v1–v28), none overwritten; 1 reverted after losing a blind A/B (v6); 4 not promoted (v8, v15, v16, v20) | `versions.csv`, `analytics/warehouse/seeds/version_outcomes.csv` |
+| Senior-editor critic (Fable), overall | **v1 5.0 → v28 9.5** (same critic, same rubric, one sitting, in its final review). Across the run, each review on its own scale: 5.5 (v1) → 8.0 (v14) → 8.5 (v20, v21) → 9.0 (v22) → 9.5 (v23, v24, v26 and v28; v25 and v27 had no editor review). Steps of 0.5 to 1.0 are within the critic's re-ask noise ([below](#how-far-to-trust-the-critic)) | `baseline_to_final.csv`, `critic_scores.csv` |
+| Final review (v28) | hook 8.5, pacing 8, variety 9, motion 9.5, type 9.5, colour 9.5, sound 8 (by structure, it can't hear), captions 8.5, story 9.5, overall 9.5; v28 better than v27 with no material regression, final pick v28 | `baseline_to_final.csv`; the verdict is in `analytics/warehouse/seeds/version_outcomes.csv` (v28 row) |
+| Honest ceiling | 9.5 on "would a top YouTube editor ship this"; **7.5 against a trailer house's own standard** | the v28 review, quoted in [MAKING-OF.md](MAKING-OF.md); the review file is not in this repo |
+| Other critics' last pass | v22 for Codex (7.0) and the crowd (shareability 6.5, AI-slop 3.0, would-watch-to-end 6) | `critic_scores.csv` |
+| Blind A/B, v22 on | v22 beat v21 4-0 (3 ties); v23 beat v22 5-0 (2); v24 beat v23 1-0 (6); v26 beat v25 3-0 (4); v28 vs v27: 7 ties, no regression, and the final review picks v28. v25 and v27 were adopted on the director's own pick | `ab_votes.csv`, `analytics/warehouse/seeds/version_outcomes.csv` |
+| Blind A/B, whole run | 161 section verdicts in 23 comparisons: the newer version won 39, lost 25, tied 97 | `ab_votes.csv` |
+| Agent effort | 5,114 Claude requests (Opus 5.5 3,461, Sonnet 5.5 1,409, Fable 5.1 244), 107 subagents, 491 Codex requests (an upper bound), 99 human messages; 97% of the tokens are cache reads, so they measure context, not work | `_reconciliation.txt`, `agent_messages.csv`, `interventions.csv` |
+| Warehouse | dbt + DuckDB: 4 seeds, 48 models, 554 tests, PASS 605, WARN 1, ERROR 0 | [`analytics/warehouse/README.md`](analytics/warehouse/README.md); rebuild it [below](#rebuild-the-warehouse) |
+| Media | NASA video, photos and audio (public domain) + Musopen public-domain recordings + Sonniss GDC 2024 sound effects (licensed, not in the repo); the pre-rendered 3D frames and scans are not in the repo | [CREDITS.md](CREDITS.md), `pipeline/ASSETS.md` |
 
 ![Every critic's score per version, v1 to v28](docs/plateau_chart.png)
 
-**The ceiling, in the critic's own words.** The final review closes with: "v28 is a clean,
+**The ceiling, in the critic's own words.** Quoted from the final review, a file in the run's
+work folder that is not in this repo. It closes with: "v28 is a clean,
 disciplined piece that a top YouTube editor would ship and a documentary distributor would run as a
 teaser ... It is not yet trailer-house work, and the gap is specific." It names the gap: act 3 not
 cut to the track (0.38 of cuts land on a beat), sound design that ducks a public-domain recording
@@ -99,9 +110,19 @@ flowchart LR
   exceptions, and from v17 on the director's own picks and approvals counted too. The judge can't hear and the editor can't hear, and the
   director's ear made the audio calls (0:33, 1:02, the v24 staging sound). Details in
   [MAKING-OF.md](MAKING-OF.md).
-- Every version had to pass the same gates before promotion: the protected sections
-  bit-identical before encoding, a WCAG 2.3.1 flash check, audio identical or changed only where
-  intended, 2,100 frames, and a sha256-pinned manifest written by `promote.py`.
+- The promotion gates grew during the run; they were not the same for every version. By the end, a
+  version had to keep the protected sections bit-identical before encoding (except where a
+  version changed them on purpose, as v23 did inside the Moon beat), pass a WCAG 2.3.1 flash
+  check, keep the audio identical except where a change was intended, and pass `promote.py`,
+  which checks the decoded frame count against the count it is given and writes a sha256-pinned
+  manifest. The cut's length changed, so the frame count did too: at 24 fps, the durations in
+  `analytics/data/raw/versions.csv` come to 2,160 frames for v1 to v3 (90.0 s), 2,124 for v4 to
+  v7 (88.5 s), 1,963 for v8 to v16 (81.8 s), 2,088 for v17 (87.0 s) and 2,100 from v18 on
+  (87.5 s; the file has no duration for v25 or v27). The patches list the protected sections
+  (the 0:33 Moon beat, the 1:02 transition, the credits) as kept exactly from v19 on
+  (`pipeline/patches/patch_v19.py`), and `patch_v23.py` adds the per-frame hash taken before
+  encoding. v24 passed with one explained deviation: frames 1841 to 1852 changed by less than the
+  encoder's own noise ([MAKING-OF.md](MAKING-OF.md#what-broke-and-what-it-taught)).
 - The loop prompt is in [prompts/moonshot_loop_prompt.md](prompts/moonshot_loop_prompt.md), with
   local paths replaced by placeholders.
 
@@ -187,7 +208,14 @@ a build only needs RIFE to regenerate them.
    `$CRAFTWORK/inbox/moonshot/work/restore/`. The run used `craft_tools.restore audio` (RNNoise,
    EQ, compression), which isn't in this repo. Any decent speech cleanup at 48 kHz will do, but
    the levels will differ.
-5. Build and check (v28 shown; the version number is the argument):
+5. Restore the v24 audio master, `audio_v24/master_v24b.wav` in the work folder, which the v28
+   mix uses in place of a fresh mix. `build.py` checks its sha256 and sample count and stops if it
+   is missing or different. `pipeline/sound_v24b.py` (with `sound_v24.py`) made it, but it starts
+   from the v22 export's audio stream (pinned by md5) and the v21 stems, which the steps above
+   don't produce, and from the Sonniss bundle. So the master has to be restored from the run's
+   files rather than rebuilt from an empty workspace, and any copy has to match the pinned hash
+   (`pipeline/ASSETS.md`).
+6. Build and check (v28 shown; the version number is the argument):
 
 ```bash
 python pipeline/build.py shots 28 && python pipeline/build.py dialog 28 && python pipeline/build.py music 28
@@ -200,6 +228,20 @@ The exported pipeline was checked for syntax and for leftover personal paths, bu
 a clean checkout of this repo. The scripts in `pipeline/patches/` are history: each turned
 version N-1 into version N in the original work folder, and `pipeline/build.py` is already the
 final v28.
+
+### Rebuild the warehouse
+
+This part needs only a clone and [uv](https://docs.astral.sh/uv/):
+
+```bash
+cd analytics/warehouse
+uv run dbt build --full-refresh --profiles-dir .
+```
+
+It loads the CSVs in `analytics/data/raw/` into a local DuckDB file, builds the models and runs
+every test. The expected counts and the one deliberate warning are in
+[`analytics/warehouse/README.md`](analytics/warehouse/README.md). CI runs the same build on every
+pull request.
 
 ## Credits
 
@@ -240,7 +282,9 @@ Two studies ran after the loop, on 2026-10-09. The code, raw results and write-u
   versions is within re-ask noise. v28 was not in the study, so read the score table above as the
   critic's own reading, not a measured gain.
 - **Study 2, position bias.** The blind A/B judge picked the top strip in 18 of 38 decisive calls
-  (randomization p = 0.67): no position bias found.
+  (0.47, 95% CI 0.31 to 0.64; randomization p = 0.67): no large position bias found. The
+  interval still allows a moderate bias either way, so this is not proof of no bias
+  ([`s2/RESULTS.md`](analytics/studies/s2/RESULTS.md)).
 
 ## Not done
 
@@ -251,4 +295,10 @@ Two studies ran after the loop, on 2026-10-09. The code, raw results and write-u
 
 ## Licence
 
-Code and docs: MIT ([LICENSE](LICENSE)). Media is not included; see CREDITS.md.
+Code and docs: MIT ([LICENSE](LICENSE)). The MIT licence covers the code and documentation in
+this repository only. The footage, audio, music, sound effects and renders are not included: NASA
+material is public domain, the music is public-domain recordings fetched from Wikimedia Commons,
+and the Sonniss sound effects are under the Sonniss GDC licence (not redistributable). The
+images in `docs/` are included: stills and a GIF from the cut and its raw sources, and charts
+of the run. See
+[CREDITS.md](CREDITS.md).

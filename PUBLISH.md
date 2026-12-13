@@ -1,7 +1,9 @@
-# Publishing checklist (nothing here has been run)
+# Release checklist
 
-This repo is local only: no remote. Run these yourself if and when you decide to publish. Last
-refreshed from the `v28-final` tag of the pipeline repo.
+The repo went public on 2026-10-09 at github.com/connorkersting/moonshot, built from the
+`v28-final` tag of the pipeline repo. It is pinned on the profile and CI runs on every pull
+request. Still open: items 1, 2 and 8 below, the v28 raw-vs-final rebuild and the video release.
+Checked 2026-11-09.
 
 ## Before anything goes public
 
@@ -36,21 +38,10 @@ refreshed from the `v28-final` tag of the pipeline repo.
 8. **Your own words.** The README's "Who decided what" section is drawn from the run log. A
    short first-person paragraph about your role, in your voice, belongs next to it before
    you post anything. Nothing in this refresh was written as you.
-9. **No CI yet.** A workflow that runs `dbt build` on the committed CSVs
-   (`analytics/data/raw/`) and `py_compile` over `pipeline/` would be a small first addition.
 
 ## Create the GitHub repo and push
 
-The refresh lives on the branch `refresh-v28`, on top of the first export commit. Open a pull
-request from it, even on your own repo, and merge that, so the history reads as a project.
-
-```bash
-gh repo create moonshot --public --source . --remote origin --description "An overnight Claude Code agent loop that cut an Apollo 11 trailer from NASA public-domain footage"
-git push -u origin main
-git push -u origin refresh-v28
-gh pr create --base main --head refresh-v28 --title "Refresh to v28: final pipeline, docs and analytics" --body "What changed and why: see MAKING-OF.md."
-gh repo edit --add-topic claude-code --add-topic mcp --add-topic ai-agents --add-topic video-editing --add-topic blender --add-topic ffmpeg --add-topic apollo-11 --add-topic dbt --add-topic duckdb
-```
+Done. Repo created 2026-10-09; PRs #1 and #4 to #7 merged by 2026-10-15.
 
 ## Release with the video
 
@@ -65,4 +56,4 @@ The MP4 is under GitHub's 2 GB release-asset limit; check the size first.
 
 ## Pin
 
-Pin the repo from your GitHub profile page (Customize your pins). The `gh` CLI has no pin command.
+Done.

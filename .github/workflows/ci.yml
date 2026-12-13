@@ -1,12 +1,15 @@
 name: CI
 
-# Two checks that need no media, no Blender, no ffmpeg and no secrets:
-#   python - every .py under pipeline/ and analytics/ byte-compiles
-#   dbt    - the warehouse builds from the committed CSVs in analytics/data/raw
-#            and every data test runs (seeds, models, tests)
+# Four checks that need no media, no Blender, no ffmpeg and no secrets:
+#   python    - every .py under pipeline/ and analytics/ byte-compiles
+#   selftests - the standard-library self-tests of the loop's snapshot and provenance code
+#   scrub     - no media files, personal paths, e-mail addresses or key-shaped strings are tracked
+#   dbt       - the warehouse builds from the committed CSVs in analytics/data/raw
+#               and every data test runs (seeds, models, tests)
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -21,9 +24,11 @@ jobs:
     name: Python compile
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
 
@@ -31,6 +36,48 @@ jobs:
       # numpy are not resolved by compileall, so nothing else is installed.
       - name: Byte-compile pipeline/ and analytics/
         run: python -m compileall -q pipeline analytics
+
+  selftests:
+    name: Self-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      # Both import only the standard library and work in a temp folder.
+      # panel.py --selftest is left out: it reads build.py next to itself, which is the
+      # layout of the run's work folder, not of this repo.
+      - name: eval_snapshot self-test
+        run: python -B pipeline/loop/eval_snapshot.py --selftest
+      - name: provenance self-test
+        run: python -B pipeline/loop/provenance.py --selftest
+
+  scrub:
+    name: No media, personal paths or keys
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: No media files tracked
+        run: |
+          if git ls-files | grep -iE '\.(mp4|mov|wav|ogg|mp3|flac|m4a|aiff?|blend|exr|tif|zip|7z)$'; then
+            echo "::error::media file tracked (PUBLISH.md item 5)"; exit 1
+          fi
+
+      # This file is skipped because the pattern below would match itself.
+      - name: No personal paths, e-mail addresses or key-shaped strings
+        run: |
+          if git grep -nIE '([A-Za-z]:[\]Users[\]|/Users/[a-z]|/home/[a-z]|AppData|@gmail\.com|\bsk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,})' \
+               -- . ':!analytics/dashboard/site/plotly.min.js' ':!.github/workflows/ci.yml'; then
+            echo "::error::scrub scan hit (PUBLISH.md item 3)"; exit 1
+          fi
 
   dbt:
     name: dbt build
@@ -42,9 +89,11 @@ jobs:
       DO_NOT_TRACK: "1"
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
           cache: pip

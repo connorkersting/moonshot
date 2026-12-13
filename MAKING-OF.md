@@ -145,7 +145,9 @@ declined: 3 to 5 hours or more, a high uncanny risk, and a conflict with the rul
 re-enacting archival moments. The cheaper camera-shutter beat would have landed on "one giant leap
 for mankind" at 72.70 s.
 
-**The gates.** Each video version had to pass the same checks before it could be promoted. Patches are
+**The gates.** By the end of the run, a video version had to pass these checks before it could be
+promoted; they were added as the run went, and the expected frame count followed the cut's length
+(2,100 frames from v18 on). Patches are
 exact-string replacements with asserts, dry-run on copies, reviewed by Codex adversarially, then
 rendered. Protected sections (the 0:33 Moon beat, the 1:02 transition and the credits) stay
 bit-identical before encoding, except where a version deliberately changes them (v23 changed the

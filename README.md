@@ -99,9 +99,17 @@ flowchart LR
   exceptions, and from v17 on the director's own picks and approvals counted too. The judge can't hear and the editor can't hear, and the
   director's ear made the audio calls (0:33, 1:02, the v24 staging sound). Details in
   [MAKING-OF.md](MAKING-OF.md).
-- Every version had to pass the same gates before promotion: the protected sections
-  bit-identical before encoding, a WCAG 2.3.1 flash check, audio identical or changed only where
-  intended, 2,100 frames, and a sha256-pinned manifest written by `promote.py`.
+- The promotion gates grew during the run; they were not the same for every version. By the end, a
+  version had to keep the protected sections bit-identical before encoding, pass a WCAG 2.3.1
+  flash check, keep the audio identical except where a change was intended, and pass
+  `promote.py`, which checks the decoded frame count and writes a sha256-pinned manifest. The
+  frame target followed the cut's length (`analytics/data/raw/versions.csv`): 2,160 frames for
+  v1 to v3 (90.0 s), 2,124 for v4 to v7 (88.5 s), 1,963 for v8 to v16 (81.8 s), 2,088 for v17
+  (87.0 s) and 2,100 for v18 to v28 (87.5 s; the file has no duration for v25 or v27). The
+  protected sections (the 0:33 Moon beat, the 1:02 transition, the credits) are first named in
+  `pipeline/patches/patch_v20.py`, after the director approved those beats in v18 and v19. v24
+  passed with one explained deviation: frames 1841 to 1852 changed by less than the encoder's own
+  noise ([MAKING-OF.md](MAKING-OF.md#what-broke-and-what-it-taught)).
 - The loop prompt is in [prompts/moonshot_loop_prompt.md](prompts/moonshot_loop_prompt.md), with
   local paths replaced by placeholders.
 

@@ -210,9 +210,11 @@ a build only needs RIFE to regenerate them.
    the levels will differ.
 5. Restore the v24 audio master, `audio_v24/master_v24b.wav` in the work folder, which the v28
    mix uses in place of a fresh mix. `build.py` checks its sha256 and sample count and stops if it
-   is missing or different. `pipeline/sound_v24b.py` rebuilds it from the mission audio, the
-   music and the Sonniss bundle, so only someone with the bundle can rebuild it, and the rebuilt
-   file has to match the pinned hash (`pipeline/ASSETS.md`).
+   is missing or different. `pipeline/sound_v24b.py` (with `sound_v24.py`) made it, but it starts
+   from the v22 export's audio stream (pinned by md5) and the v21 stems, which the steps above
+   don't produce, and from the Sonniss bundle. So the master has to be restored from the run's
+   files rather than rebuilt from an empty workspace, and any copy has to match the pinned hash
+   (`pipeline/ASSETS.md`).
 6. Build and check (v28 shown; the version number is the argument):
 
 ```bash

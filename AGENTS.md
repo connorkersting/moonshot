@@ -16,7 +16,9 @@ critic. The run is over. Work here is documentation, analysis and release tasks.
   outside the repo. Do not edit them by hand.
 
 ## Licences
-- No media in git. `.gitignore` blocks audio, video and images outside `docs/`.
+- No footage, audio, video or renders in git. `.gitignore` blocks audio, video and images outside
+  `docs/`; the stills, GIF and charts in `docs/` are the only images. `LICENSE` stays the plain MIT
+  text so GitHub reads it as MIT; the media note lives in the README licence section.
 - The Sonniss sound effects forbid redistribution and AI training. Never commit them. Never send
   a mix that contains them (any `moonshot_v*.mp4`, the final, the cutdowns) to an outside service.
 

@@ -278,7 +278,9 @@ Two studies ran after the loop, on 2026-10-09. The code, raw results and write-u
   versions is within re-ask noise. v28 was not in the study, so read the score table above as the
   critic's own reading, not a measured gain.
 - **Study 2, position bias.** The blind A/B judge picked the top strip in 18 of 38 decisive calls
-  (randomization p = 0.67): no position bias found.
+  (0.47, 95% CI 0.31 to 0.64; randomization p = 0.67): no large position bias found. The
+  interval still allows a moderate bias either way, so this is not proof of no bias
+  ([`s2/RESULTS.md`](analytics/studies/s2/RESULTS.md)).
 
 Built from v28 on 2026-10-09, after the loop: a 9:16 teaser, 15 s and 30 s cutdowns, and
 regenerated SRT/VTT captions. Like the trailer, they carry the licensed sound effects and are

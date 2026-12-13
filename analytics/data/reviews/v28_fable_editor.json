@@ -1,0 +1,140 @@
+{
+  "version": 28,
+  "versus": 27,
+  "reviewer": "fable_editor",
+  "known_non_issues_read": true,
+  "review_type": "FINAL (loop closed). Part 1: v28 vs v27 final-cut candidates. Part 2: v1 vs v28 baseline-to-final on one rubric, scored in one sitting.",
+  "scores": {
+    "hook": 8.5,
+    "pacing": 8,
+    "visual_variety": 9,
+    "motion_design": 9.5,
+    "typography_collisions": 9.5,
+    "colour": 9.5,
+    "sound_design_mix": 8,
+    "captions": 8.5,
+    "storytelling": 9.5,
+    "overall": 9.5
+  },
+  "v27_overall": 9.5,
+  "verdict_vs_v27": "v28 better than v27, no material regression. v27 is v26 plus the RIFE slow-mo and still carries the three v26 conditions unmet (two plateless tags on bright picture, the caption on the end plate, the ambiguous ascent line); v28 clears all three with overlay-only changes and keeps v27's slow-mo. Full-length PSNR v28 vs v27: 1323 of 2100 frames bit-identical, every run under 42 dB inside a declared window (524-635 min 33.2 dB = the ascent line; 654-713 min 31.6 = ARCHIVE scrim; 1175-1185 / 1217-1250 / 1256-1283 / 1312-1321 min 34.3-39.0 = TIME-COMPRESSED scrim, present only on the bright runs, absent on the dark runs 1196-1216 and 1284-1311 as specified; 1812-1823 min 30.1 = the caption removed). Audio AAC stream md5 444fc52b... identical for v26, v27, v28. Cut list unchanged (45 cuts, panel_log). The only visible cost is that the two tags now sit in a soft dark pill on the brightest frames (660-700, 1217-1283); at 1:1 and at 360p it reads as the tag's own shadow, not as a smudge on the picture, because it is soft-edged, local to the text and scaled by the background (about 5-11 luma of darkening behind the glyphs on the dark sky at 637-653, 70-100 on the plume at 654-700).",
+  "final_pick": "v28",
+  "confidence": "High (about 90%) on picture, none on sound. Picture claims are from frames pulled from moonshot_v28.mp4, v27 and v26 themselves (not the dry-run sheets), full-length per-frame PSNR for both pairs, a fixed-glyph-mask contrast measurement on every frame of both tag windows, per-frame caption-box bright-pixel counts over 1806-1830, and grain-suppressed sharpness on the tower crop over 306-430 for v26 and v27. Sound: cannot hear it; the AAC is byte-identical across v26/v27/v28, so nothing changed to assess.",
+  "audio_note": "Not heard. AAC stream md5 identical v26 = v27 = v28 (444fc52b25750b4840ddb349d3ede039), so v28's mix is v24's mix as reviewed before. Sound score held at 8, unassessed; v1's sound score is likewise from structure only (see baseline).",
+  "change_checks": {
+    "1_scrims_archive_637_714": {
+      "status": "WORKED",
+      "evidence": "Fixed glyph mask from frame 650 (3,523 glyph px, bbox (112,80)-(700,99), 20 px cap at 1080p = 7 px at 360p), applied to every frame 637-714 of v27 and v28; text = median luma on the glyphs, behind = non-glyph pixels inside the glyph bbox (2 px halo excluded), ring = 4-12 px outside the bbox; WCAG-style ratio. Fully up 639-711 (73 frames). v28: text vs behind-median min 6.9:1 (f711), median 7.9; text vs behind-p90 (the brightest background right behind the glyphs) min 5.5, median 6.5; text vs ring min 4.56, median 6.55; no fully-up frame below 4.5:1 on any of the three. v27 on the same frames: behind-median min 5.5 (the drop shadow keeps that number up), but behind-p90 min 1.58, median 2.33, 58 of 73 frames under 3:1, and ring min 1.02 with 34 frames under 3:1, which is the 'reads by its shadow only' failure from v26. Worst bright frame f660: v28 behind-p90 36.7 / ring 57.3 against text 163.6 (6.1:1 / 4.6:1); v27 131.1 / 151.1 against 167.1 (1.6:1 / 1.2:1). Fade frames below 3:1 in v28: 637, 713, 714 (three; the builder's budget was four); 638 is at 5.2 and 712 at 3.5. The scrim darkens the background behind the glyphs by about 5-11 luma on the dark sky (637-653) and 70-100 on the plume (654-700): per-frame, scaled by what is behind it, as specified. PSNR shows the change only on 654-713 (plus sub-42 dB on 637-653), i.e. nothing else in the shot was touched."
+    },
+    "2_scrims_timecompressed_1174_1348": {
+      "status": "WORKED",
+      "evidence": "Same method, glyph mask from frame 1340 (4,198 glyph px, bbox (1389,837)-(1727,863), 27 px cap = 9 px at 360p), every frame 1174-1348. Fully up 1176-1348 (173 frames). v28: text vs behind-median min 6.39 (f1198), median 6.87, none under 4.5; text vs behind-p90 min 3.71, median 5.52, none under 3, 27 frames at 3.7-4.5 (1190-1216); text vs ring min 3.87, median 5.07, none under 3, 36 frames under 4.5 (1190-1216, 1255, 1312-1321). v27: behind-median min 5.24 (shadow again), behind-p90 min 1.14 with 63 frames under 3:1 (1217-1241, 1256-1283, 1312-1321: the landing dust), ring min 1.19, 118 frames under 4.5. On the dust frames the scrim takes behind-p90 from 142-146 to 33-36 luma (f1220/1240/1260/1280: 1.2:1 to 5.2-5.5:1). The 1190-1216 run is where no scrim was applied (PSNR identical to v27 there; the background is mid-grey, not bright) and it was already 3.7-4.5:1 by the strict measure and 6.4+ by the median: legible at 1:1 and in the 360p x3 crop (c_timetag_1to1.jpg f1200). Fade: 1174 below 3:1 (1.35), 1175 at 3.49. So the brief's '>= 4.5:1 when fully up' holds on text-vs-background-median for every frame of both tags, and holds on the strictest measure (p90 of the background behind the glyphs) for every ARCHIVE frame and all but the 27 unscrimmed mid-grey TIME-COMPRESSED frames, which stay above 3.7:1."
+    },
+    "3_scrims_at_phone_size": {
+      "status": "WORKED; reads as a shadow, not a smudge",
+      "evidence": "Own 360p full frames of v27 and v28 at 660/690/712 and 1180/1220/1260 (sheet_archive_360full.jpg, sheet_timetag_360full.jpg) and 360p x3 crops (c_archive_360x3.jpg, c_timetag_360x3.jpg): the ARCHIVE pill is a soft dark band the width of the text, 'SATURN V' now survives on the plume frame (660) where v26/v27 lost it; the TIME-COMPRESSED pill sits under the panel's bottom edge and reads as the panel's cast shadow on the dust. Neither has a hard edge; nothing reads as a dirty rectangle. Builder's own k360_029.0 and k360_052.3 agree."
+    },
+    "4_end_plate_1812_1825": {
+      "status": "WORKED",
+      "evidence": "Caption-box bright pixels (luma > 150 in the box (640,940)-(1280,1070)) per frame: v28 11,370 at 1811 (bootprint, caption on) and 0 on every frame 1812-1830; v27 4,453 on 1812-1821, 3,505 at 1822, 0 from 1823. Plate first frame still 1812 (v28 1812 vs prev MAD 84.1, v28 vs v27 MAD 2.6 = plate without the box vs plate with it). Frames 1823-1830 v28 vs v27 MAD 1.5 (encoder only). The plate opens clean; title landing, date and note timing are untouched (1812-1823 is the only changed run in the outro; 1824-2099 identical or encoder-level)."
+    },
+    "5_ascent_line_524_635": {
+      "status": "WORKED",
+      "evidence": "Own 1:1 crops at 565/580/595 v27 vs v28 (sheet_ascent_v27_v28.jpg): 'NOT TO SCALE (6X) · NASA FIGURES' replaces 'EXAGGERATED 6X · NASA VALUES'; same weight, same cream, same baseline under the ASCENT · FIRST 3 MINUTES rule; the line is about one glyph wider than before and still ends well inside the Earth limb on every frame checked; legible in the 360p x3 crop. The 6X now attaches to the scale, not to the figures, which was the point."
+    },
+    "6_slowmo_312_423_v27_vs_v26": {
+      "status": "WORKED, no warping; one honest trade noted",
+      "evidence": "PSNR v27 vs v26: inside 312-423 only the odd frames differ (41 dB, 319-403), i.e. the RIFE pass replaced the blended in-between frames and left the source frames; from 405 to 423 every frame differs (min 37 dB) as the window hands back. Grain-suppressed sharpness (Gaussian 1.5 px then Laplacian variance, tower crop 560-1060 x 0-540): v26 odd/even median ratio 0.921 (the blend sawtooth: 10.88/10.35/10.49/10.02... alternating), v27 ratio 0.982 (10.86/10.27/10.18/9.78: the sawtooth is gone). Whole-window mean sharpness is equal (v26 9.37, v27 9.31), so the pass steadies the shot rather than sharpening it; on the last eight frames 416-423 v27 is 3-9% softer than v26's sharp frames while v26's soft frames were 5-10% softer than its sharp ones. At 1:1 (c_slowmo_edge_1to1.jpg: 380/381, 414/415, 422/423; c_slowmo_smoke_1to1.jpg: 351/381/401/421) the tower is straight in both, the gantry lattice is not bent or doubled, the smoke edge is the same shape in v26 and v27 with no tearing, swimming or ghost lines, and the 3D title's extrusion edge is identical. Consecutive-frame MAD min/med/max identical (4.36/4.81/55.2 vs 4.37/4.81/55.1): no duplicated or dropped frames."
+    },
+    "7_untouched_regions": {
+      "status": "CONFIRMED",
+      "evidence": "v28 vs v27: 0-523, 636-653, 714-1174, 1186-1216, 1251-1255, 1284-1311, 1322-1811, 1824-2099 identical or above 42 dB (encoder-level only). Builder's hash gate agrees: 799-829, 1486-1524, 1891-2099 bit-identical to v23 pre-encode; IDR at 1891; 2100 frames at 24 fps; one audio stream."
+    }
+  },
+  "new_problems": [
+    {
+      "t": "27.5-29.2 (frames ~660-700) and 50.7-53.5 (frames ~1217-1283)",
+      "problem": "Not a defect, a cost to know about: on the brightest frames the scrim is a visible soft dark pill behind the tag (70-100 luma of darkening behind the glyphs, less at the pill's soft edge). It reads as a shadow at 1:1 and at 360p. A house might have set the two tags in the frame's darkest corner instead; at this stage that is a taste call, not a fix."
+    },
+    {
+      "t": "17.3-17.6 (frames 416-423)",
+      "problem": "Tail of the RIFE window: v27/v28 is a few percent softer than v26's sharp frames while being steadier; invisible at speed, logged because the numbers show it."
+    },
+    {
+      "t": "QC packet (unchanged carry-overs)",
+      "problem": "techqc still reports FAIL on 5 black runs and a freeze (768-771 is the dark CG hero frame, 1322-1330 the LUNAR CONTACT flash, 1515-1516 the designed 1:02 black, 1891-1895 the credits IDR) and 3808 click candidates: all known false positives or director's decisions; gates_v28.txt 'staging window -240 dBFS vs v23' is still the mislabeled comparison noted in v26 (the audio is v24's by md5). trailer_metrics cut-to-beat 0.378 unchanged."
+    }
+  ],
+  "still_reads_amateur": [
+    "Cuts do not land on the track (0.38 overall, 0.14 in the outro): the title boom at 76.70 is the one designed sync point.",
+    "8.7 s of black-card credits after the last picture (director's call, restated once).",
+    "29.8-36.6 is six seconds of CG explainer beats in an archive trailer; the structure is right, the proportion is high.",
+    "The MAX Q / INBOARD ENGINE CUTOFF marker rings still strike their labels (baked into the Blender ascent render, open since v10).",
+    "Speaker-tag + Bahnschrift caption pairs are a documentary convention, outside the trailer system by design."
+  ],
+  "remaining_fixes": [
+    {
+      "t": "n/a",
+      "fix": "None required before lock. v28 is the file. If the piece is ever reopened: credits tail to about 84.3 s, re-cut act 3 to the beat grid, re-render the ascent so the labels clear their rings."
+    }
+  ],
+  "baseline": {
+    "method": "v1 and v28 scored in this one sitting on the same ten categories. v1 judged on its own terms at its own runtime: the file is 90.0 s (2160 frames at 24 fps), picture to 87.5 s then black; the brief's '81-82 s' does not match the file in versions/, so the scores below are for the 90.0 s file. v1 evidence: qc/v1/key_*.jpg, contact.jpg, keys_a.jpg, qc.json (I -14.0 LUFS, LRA 5.2, TP -1.3; black at 0-0.2, 2.2-3.96, 69.0-69.8, 87.5-90.0), plus own half-size frames at 120/264/360/420/660/830/1140/1500/1660/1920/2050 and a scene-cut pass at the same threshold on both files (v1: 46 cuts before last picture, ASL 1.86 s, max 6.8 s; v28: 42 by the same detector (45 by the panel), ASL 1.83 s, max 6.8 s). Sound for both is scored from structure only; I cannot hear either.",
+    "v1_scores": {
+      "hook": 5,
+      "pacing": 5.5,
+      "visual_variety": 6,
+      "motion_design": 4.5,
+      "typography_collisions": 4.5,
+      "colour": 5.5,
+      "sound_design_mix": 5.5,
+      "captions": 7,
+      "storytelling": 5.5,
+      "overall": 5
+    },
+    "v28_scores": {
+      "hook": 8.5,
+      "pacing": 8,
+      "visual_variety": 9,
+      "motion_design": 9.5,
+      "typography_collisions": 9.5,
+      "colour": 9.5,
+      "sound_design_mix": 8,
+      "captions": 8.5,
+      "storytelling": 9.5,
+      "overall": 9.5
+    },
+    "v1_score_reasons": {
+      "hook": "Opens on a good tower shot, then 1.75 s of black at 2.2-3.96 s inside the cold open, a dark ignition frame under 'Ignition sequence start', and the title does not arrive until about 15 s. No countdown, no flash-forward, no reason to stay in the first three seconds.",
+      "pacing": "Cut density is the same as v28 (ASL 1.86 vs 1.83 s) but the cuts sit in the wrong places: eight in the first ten seconds, then one per five seconds over chart and stat cards from 24 to 45 s, a second black hole at 69.0-69.8, and a 2.5 s black tail. Nothing is timed to the music by structure (LRA 5.2, one level throughout).",
+      "visual_variety": "Same archive pool as v28, so the shots themselves are varied; the synthetic beats are a flat 2D line chart on a navy card, white stat type over a still, and a stock RGB-split glitch for the 1202. Three different skins.",
+      "motion_design": "Title is a lavender bevel-extrude preset with a scale-through-the-letters wipe at 17 s (key_017.3 is the inside of an 'O'); the ascent 'profile' is a drawn line on a chart; the bingo counter is a clean panel; the end title is the same preset over the LM. It reads as a template, not a design.",
+      "typography_collisions": "24,200 MPH in white over the white-hot engine bell with an amber kicker that disappears into it (key_034.6); the title's bevel over the busiest part of the launch frame; the chart's MAX Q / INBOARD ENGINE CUTOFF labels sit in a dense small-type field; the end title covers the LM. No system, so every card is its own collision risk.",
+      "colour": "The archive grade is consistent and pleasant (warm vintage); the lavender/pink extruded title and the navy chart card fight the amber/cream type on the captions. Three palettes on one piece.",
+      "sound_design_mix": "Unassessed by ear. From structure: -14.0 LUFS integrated, LRA 5.2, true peak -1.3; no designed silence, no section-to-section lift, two black holes the audio presumably runs through, and the credits name a TTS narration voice. One level, start to finish.",
+      "captions": "The same speaker-tag + white caption-box system v28 still uses (frozen since), centred and legible. The 'thirty-two minutes past the hour' line rides under the title wipe at 17.3. Held at 7 because the system is fine; only the context around it is not.",
+      "storytelling": "The beats are all present (launch, ascent, TLI, Moon, 1202, bingo, landing, small step, end title) but the middle is a slide deck, there is no bridge from Earth to Moon, no honesty tags on the other-flight footage, and the two black holes break the line twice.",
+      "overall": "A top YouTube editor would not ship it: a 1.75 s hole at 0:02, a template title and a stat line over a white-hot plume are each a stop-and-fix. It is a competent first assembly with the right story order."
+    },
+    "biggest_differences": [
+      "The spine. v1 has two holes (1.75 s of black at 0:02, 0.8 s at 1:09), a title that waits until 0:15 and a middle that is a slide deck; v28 opens on a countdown with a labelled flash-forward, drops the title at 10.6-13.0 on the hit, runs 19-37 s as one continuous line (Blender ascent globe, staging, TLI route out of Earth orbit, the Moon arriving, the distance drum, DAY 5) and holds a designed second of silence before Earthrise at 1:02. Same number of cuts; the difference is where they are and what is between them.",
+      "The design is one system instead of three. v1's lavender extruded title preset, navy chart card and stock glitch are replaced by a 3D metallic title that settles on a boom, an authentic-1969 HUD (DSKY greens, drum counters, the MOCR CRT), amber headlines with cream 9 px tags, and no type over a hot spot anywhere; the one collision that survives (MAX Q rings) is in a render, not an overlay.",
+      "Honesty and finish. v28 labels every substitution and compression (ARCHIVE: OTHER SATURN V FLIGHT, TIME-COMPRESSED, NOT TO SCALE (6X) · NASA FIGURES, the end-card note) and, as of v28, those labels survive the brightest frame they sit on; v1 has none. On sound, by structure only, v1 is one level (LRA 5.2) while v28 moves -11.2 to -15.9 LUFS section to section (LRA 8.1) with ducked dialogue, a silence and a title boom."
+    ]
+  },
+  "assessment": "v28 is a clean, disciplined piece that a top YouTube editor would ship and a documentary distributor would run as a teaser: no collisions, one type system, a real structure with a hook, a title hit, a middle that explains the geometry, a landing, a designed silence and a settled end card. It is not yet trailer-house work, and the gap is specific. A house would have cut act 3 to the track (here 0.38 of cuts land on a beat and the outro has one designed sync point), sound-designed every hit and transition rather than ducking a public-domain recording under archive audio, graded and stabilised the 16 mm scans instead of carrying their softness, held the explainer to two beats instead of six seconds of CG cards, and ended on the picture rather than 8.7 s of black credit cards. The craft that is here is overlay craft, done to a high standard; what is missing is the re-cut, the mix and the restoration that only come from someone sitting in a timeline with the music up. On this rubric it is a 9.5 against 'would a top YouTube editor ship this'; against a trailer house's own standard I would call it a 7.5.",
+  "limits": [
+    "Tools: the cut lives in a frame compositor (Python + ffmpeg, Blender renders, a RIFE pass) with hash gates, not in an NLE with a scrubbable timeline and a monitor mix; every change is a re-render and the reviewer cannot hear the result, so cut-to-beat, mix balance and transitions were never worked by ear, and the title/ascent assets could not be re-lit or re-tracked once rendered (the MAX Q label strike is baked in).",
+    "Assets: public-domain NASA 16 mm scans (soft, with other-flight substitutions that need ARCHIVE tags), public-domain recordings of Dvořák and Beethoven rather than a score written to the cut, and no licensed SFX library, so the sound is assembled around existing music instead of the music being built to the picture.",
+    "Time: a 24 h loop and 28 versions, of which the last ten were overlay-only fixes; the structural items (re-cutting act 3 to the beat grid, the credits tail, the proportion of explainer to archive, re-rendering the ascent) never got a pass, and the audio was frozen at v24 for the final five versions."
+  ],
+  "evidence_used": [
+    "KNOWN_NON_ISSUES.md (no listed item re-reported; techqc's black runs and the staging-window label noted as carry-overs only); qc/v26/fable_editor.json for the standard and the three conditions being checked",
+    "qc/v28: panel_log.txt (cut list 45 cuts, techqc, trailer_metrics), audio_qc.md, scorecard.json, qc.json, contact.jpg, key_003.0 / 017.3 / 023.5 / 029.0 / 034.8 / 040.7 / 049.8 / 077.8, k360_029.0 / 052.3 / 077.8; qc/ab_v28_v27/2_drop_title.jpg and 7_outro.jpg",
+    "Scratchpad v28real/gates_v28.txt (ALL PASS; changed windows 524-635, 637-714, 1174-1195, 1210-1301, 1312-1337, 1812-1823) and v27real/gates_v27.txt (ALL PASS; 312-423 only); v27/contrast_v27.json and gates_video.txt (builder's own contrast: fully-up min 4.98 archive, 4.51 timetag; below 3:1 only on fade frames 637, 713, 714, 1174); v27/evidence/sheet_fix1_archive.jpg, sheet_fix1_timecompressed.jpg, sheet_fix2_caption.jpg, sheet_fix3_ascent.jpg (dry run, orientation only); rife27/strip_40_45.png",
+    "Own frames from moonshot_v28.mp4, v27 and v26 (scratchpad v28fable): 1080p PNGs at 312/330/350/370/390/410/423/530/580/630/640/660/680/690/700/712/714/1174/1180/1220/1260/1300/1340/1348/1811/1812/1816/1820/1825/1875 from all three; raw decodes of 637-714 and 1174-1348 (v27, v28), 1806-1830 (v27, v28), 300-435 (v26, v27), 560-600 (v27, v28); sheets sheet_archive_*, sheet_timetag_*, sheet_endplate_v27_v28, sheet_slowmo_tower_330/380/410, sheet_slowmo_smoke, sheet_ascent_v27_v28, c_archive_1to1 / 360x3, c_timetag_1to1 / 360x3, c_slowmo_edge_1to1, c_slowmo_smoke_1to1",
+    "Own full-length per-frame PSNR v28 vs v27 and v27 vs v26 (psnr_v28_v27.txt, psnr_v27_v26.txt, 2100 frames each); fixed-glyph-mask text/behind/ring luminance and WCAG-style contrast on every frame of both tag windows for v27 and v28 (report3.json); caption-box bright-pixel counts and frame-to-frame MAD over 1806-1830; grain-suppressed Laplacian sharpness on the tower crop over 306-430 for v26 and v27 (report2.json); AAC stream md5 for v26/v27/v28",
+    "Baseline: qc/v1/key_*.jpg, contact.jpg, keys_a.jpg, qc.json; own v1 half-size frames (scratchpad v28fable/f1); scene-cut detection at one threshold on v1 and v28 (scenecuts_v1.txt, scenecuts_v28.txt)",
+    "No QC file modified other than this one"
+  ]
+}

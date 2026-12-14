@@ -18,8 +18,8 @@ from pathlib import Path
 PATTERN = "|".join(
     [
         r"[A-Z]:[\\/]+Users[\\/]",
-        r"/Users/[a-z]",
-        r"/home/[a-z]",
+        r"/Users/[a-z0-9_]",
+        r"/home/[a-z0-9_]",
         r"app[d]ata",
         r"@gmail\.com",
         r"\bsk-[A-Za-z0-9_-]{20,}",
@@ -62,6 +62,10 @@ MUST_HIT = {
     "wsl mount": f"/mnt/c/{U}/someone",
     "mac": f"/{U}/someone/x",
     "mac capitalised name": f"/{U}/Someone/x",
+    "mac name starts with a digit": f"/{U}/9lives/x",
+    "wsl mount, name starts with an underscore": f"/mnt/c/{L}/_someone/x",
+    "linux name starts with a digit": f"/{H}/9lives/x",
+    "linux name starts with an underscore": f"/{H}/_someone/x",
     "linux": f"/{H}/someone/x",
     "linux upper-case": f"/{H.upper()}/someone/x",
     "app data": "App" + "Data",

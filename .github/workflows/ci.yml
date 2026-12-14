@@ -71,13 +71,12 @@ jobs:
             echo "::error::media file tracked (PUBLISH.md item 5)"; exit 1
           fi
 
-      # This file is skipped because the pattern below would match itself.
+      # The pattern lives in the script. Its self-test plants home paths with both slashes and
+      # in either case, and fails if the scan misses one.
+      - name: Scrub self-test
+        run: python3 -B .github/scripts/scrub_scan.py --selftest
       - name: No personal paths, e-mail addresses or key-shaped strings
-        run: |
-          if git grep -nIE '([A-Za-z]:[\]Users[\]|/Users/[a-z]|/home/[a-z]|AppData|@gmail\.com|\bsk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,})' \
-               -- . ':!analytics/dashboard/site/plotly.min.js' ':!.github/workflows/ci.yml'; then
-            echo "::error::scrub scan hit (PUBLISH.md item 3)"; exit 1
-          fi
+        run: python3 -B .github/scripts/scrub_scan.py
 
   dbt:
     name: dbt build

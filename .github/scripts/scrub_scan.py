@@ -14,20 +14,21 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Matched without regard to case. "app[d]ata" keeps this file from matching itself.
 PATTERN = "|".join(
     [
-        r"[A-Za-z]:[\]Users[\]",
+        r"[A-Z]:[\\/]+Users[\\/]",
         r"/Users/[a-z]",
         r"/home/[a-z]",
-        r"AppData",
+        r"app[d]ata",
         r"@gmail\.com",
         r"\bsk-[A-Za-z0-9_-]{20,}",
         r"AIza[0-9A-Za-z_-]{30,}",
         r"gh[pousr]_[A-Za-z0-9]{30,}",
     ]
 )
-GREP_FLAGS = "-nIE"
-EXCLUDES = [":!analytics/dashboard/site/plotly.min.js", ":!.github/workflows/ci.yml"]
+GREP_FLAGS = "-nIiE"
+EXCLUDES = [":!analytics/dashboard/site/plotly.min.js"]
 
 
 def scan(repo: Path) -> tuple[int, str]:

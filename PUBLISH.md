@@ -19,7 +19,7 @@ Checked 2026-11-09.
    staging sound. The final Fable review of v28 could not hear it either (its sound score of 8 is
    from structure).
 3. **Re-run the scrub scan** after any edit:
-   `git grep -n -i -E "conno[^r]|users[\\/]|appdata|@gmail|api[_-]?key|sk-|\.env"`. Review every
+   `git grep -n -i -E "conno[^r]|users[\\/]|app[d]ata|@gmail|api[_-]?key|sk-|\.env"`. Review every
    hit; the expected ones are the `.env.example` file, the `.gitignore` entry and the docs that
    describe them. "Connor Kersting" is the director's public credit (it is on screen in the
    video) and appears in the credits-card code and in comments; that is intended.

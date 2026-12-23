@@ -49,13 +49,19 @@ def codex_bin() -> str:
     raise SystemExit("codex CLI not found")
 
 
+def pick_keys(keys: list[Path], limit: int = MAX_KEYS) -> list[Path]:
+    """Pick at most `limit` key frames, evenly spread, always with the first and the last one."""
+    if len(keys) <= limit:
+        return list(keys)
+    return [keys[round(i * (len(keys) - 1) / (limit - 1))] for i in range(limit)]
+
+
 def main(n: int) -> None:
     vdir = QC / f"v{n}"
     audio = (vdir / "audio_qc.md").read_text(encoding="utf-8")
     audio = re.sub(r"moonshot_v\d+\.mp4", "trailer.mp4", audio)
     keys = sorted(vdir.glob("k360_*.jpg"))
-    step = max(1, len(keys) // MAX_KEYS)
-    images = [vdir / "contact.jpg"] + keys[::step][:MAX_KEYS]
+    images = [vdir / "contact.jpg"] + pick_keys(keys)
     cmd = [codex_bin(), "exec", "-s", "read-only", "--skip-git-repo-check"]
     for img in images:
         cmd += ["-i", str(img)]

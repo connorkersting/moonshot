@@ -319,7 +319,9 @@ def parse_codex(starts: list[datetime], run_end: datetime | None) -> list[dict]:
     Attribution: a rollout counts toward MOONSHOT if its working directory
     path contains 'moonshot', or if it ran in the craftapps project while a
     MOONSHOT session part was live (that is where the loop invoked Codex).
-    Rollouts from any other project are dropped.
+    Rollouts from any other project are dropped. Under both rules only requests
+    from the start of the first session part to the last Claude request count,
+    so later Codex work in a folder named moonshot is not run effort.
     """
     load_dotenv()
     root = os.environ.get("CODEX_SESSIONS_DIR", "").strip()
@@ -373,6 +375,8 @@ def parse_codex(starts: list[datetime], run_end: datetime | None) -> list[dict]:
             continue
         for row in pending:
             ts = row.pop("ts")
+            if ts < starts[0] or (run_end is not None and ts > run_end):
+                continue
             row.update({"ts_utc": to_utc_str(ts), "ts_local": to_local_str(ts), "workdir": workdir, "attribution": attribution})
             rows.append(row)
     rows.sort(key=lambda r: (r["ts_utc"], r["codex_session_id"], r["request_seq"]))

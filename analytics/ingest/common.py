@@ -19,8 +19,34 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 ANALYTICS_DIR = Path(__file__).resolve().parent.parent
-# ANALYTICS_RAW_DIR lets reconcile.py write a second copy for the idempotence check.
-RAW_DIR = Path(os.environ.get("ANALYTICS_RAW_DIR") or (ANALYTICS_DIR / "data" / "raw"))
+
+
+def load_dotenv(path: Path | None = None) -> None:
+    """Minimal .env loader (python-dotenv is not installed on this machine).
+
+    KEY=VALUE per line, '#' comments, optional surrounding quotes. Existing
+    environment variables win, so a shell export always overrides the file.
+    """
+    env_path = path or (ANALYTICS_DIR / ".env")
+    if not env_path.exists():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+
+
+# Read analytics/.env before the constants below, so a setting kept there reaches them.
+load_dotenv()
+
+# ANALYTICS_RAW_DIR lets reconcile.py write a second copy for the idempotence check. It is made
+# absolute because reconcile.py starts the parsers in another working folder.
+RAW_DIR = Path(os.environ.get("ANALYTICS_RAW_DIR") or (ANALYTICS_DIR / "data" / "raw")).resolve()
 LOCAL_TZ = ZoneInfo("America/New_York")
 # Two requests closer than this belong to one stretch of active work.
 ACTIVE_GAP_MINUTES = float(os.environ.get("ACTIVE_GAP_MINUTES", "5"))
@@ -43,26 +69,6 @@ class SchemaDriftError(RuntimeError):
 # --------------------------------------------------------------------------
 # configuration
 # --------------------------------------------------------------------------
-
-def load_dotenv(path: Path | None = None) -> None:
-    """Minimal .env loader (python-dotenv is not installed on this machine).
-
-    KEY=VALUE per line, '#' comments, optional surrounding quotes. Existing
-    environment variables win, so a shell export always overrides the file.
-    """
-    env_path = path or (ANALYTICS_DIR / ".env")
-    if not env_path.exists():
-        return
-    for raw in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip('"').strip("'")
-        if key and value and key not in os.environ:
-            os.environ[key] = value
-
 
 def require_dir(name: str) -> Path:
     """Return the directory named by env var ``name`` or fail with a clear message."""

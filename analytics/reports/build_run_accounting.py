@@ -39,6 +39,15 @@ PHASE_NOTES = {
     "gap_after_segment_4": "The v23 builder had died in a sign-out; the audit follow-up, the all-out plan request and the director's decisions before segment 5.",
     "gap_after_segment_7": "After the 24-hour budget closed: Phase B work (repo and analytics refresh), including this report's own refresh.",
 }
+NO_NOTE = "no note written"
+
+
+def phase_note(phase_id: str, requests: float) -> str:
+    """The hand-written note for a window. One that holds requests and has no note gets a warning, not a blank cell."""
+    if phase_id not in PHASE_NOTES and requests > 0:
+        print(f"warning: no PHASE_NOTES entry for {phase_id} ({requests:.0f} requests)", file=sys.stderr)
+        return NO_NOTE
+    return PHASE_NOTES.get(phase_id, "")
 
 
 def query(con: duckdb.DuckDBPyConnection, sql: str) -> pd.DataFrame:
@@ -261,7 +270,7 @@ def main() -> int:
             "Human messages": gaps["human_messages"].map(n),
             "Versions exported": gaps["versions_exported"].map(n),
             "Known tokens": gaps["total_tokens_known"].map(mtok),
-            "What the transcript shows": [PHASE_NOTES.get(p, "") for p in gaps["loop_phase_id"]],
+            "What the transcript shows": [phase_note(p, r) for p, r in zip(gaps["loop_phase_id"], gaps["claude_requests"])],
         }
     )
     g = g[gaps["claude_requests"].values > 0]

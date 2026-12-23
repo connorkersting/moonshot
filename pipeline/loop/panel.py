@@ -3,6 +3,8 @@
 Steps: qc, audio, techqc, metrics, snapshot, cuts, ab, codex, gemini.
 Use --timeout STEP=SECONDS to override a step's limit. Failures/timeouts
 are logged and do not prevent remaining steps or scorecard merging.
+A step that did not finish in this run leaves its scorecard fields blank,
+even when a file from an earlier run is still there.
 Claude's A/B judge, Fable editor and crowd are manual: their input paths
 are printed, with the blind A/B key excluded from the judge's list.
 This script never opens .env or reads an environment credential's value.
@@ -51,6 +53,14 @@ ALIASES = {
     "audio_qc": "audio", "trailer_metrics": "metrics",
     "eval_snapshot": "snapshot", "cut_review": "cuts",
     "codex_critic": "codex", "gemini_critic": "gemini",
+}
+STEP_FIELDS = {
+    "audio": ("loudness_by_section", "min_dialogue_ratio_db",
+              "click_count_above_3x", "whisper_low_lines"),
+    "techqc": ("techqc_flags", "techqc_status"),
+    "metrics": ("trailer_metrics_rules",),
+    "codex": ("codex_scores",),
+    "gemini": ("gemini_scores",),
 }
 
 
@@ -276,10 +286,44 @@ def frozen_path(
         return None
 
 
+def file_stamp(path: Path) -> tuple[int, int] | None:
+    """Return a file's write time and size, or None when it is absent."""
+    try:
+        info = path.stat()
+    except OSError:
+        return None
+    return info.st_mtime_ns, info.st_size
+
+
+def blank_unfinished(
+    card: dict[str, Any], results: list[dict[str, Any]], errors: list[str],
+) -> None:
+    """Blank the fields of every step that has no result from this run.
+
+    techqc exits 1 when it finds a fault, so that exit with a report written
+    in this run ("reported") still counts. Its exit 2 means it could not
+    analyse the file, which is no result.
+    """
+    rows = {row["step"]: row for row in results}
+    for step, fields in STEP_FIELDS.items():
+        row = rows.get(step, {"status": "not run"})
+        if row["status"] == "ok" or row.get("reported"):
+            continue
+        if any(card[field] is not None for field in fields):
+            errors.append(f"{step}: {row['status']} in this run; "
+                          "the report on disk is not merged")
+        for field in fields:
+            card[field] = None
+
+
 def merge_scorecard(
     version: int, versus: int, work: Path, exports: Path,
+    results: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Merge available measurements and critic scores without opening keys."""
+    """Merge available measurements and critic scores without opening keys.
+
+    With this run's step results, a step that did not finish is left blank.
+    """
     qc = exports / "qc" / f"v{version}"
     errors: list[str] = []
     snapshot_path = qc / "snapshot.json"
@@ -349,6 +393,8 @@ def merge_scorecard(
         },
         "errors": errors,
     })
+    if results is not None:
+        blank_unfinished(card, results, errors)
     card["missing"] = [
         name for name in (
             "loudness_by_section", "min_dialogue_ratio_db",
@@ -526,11 +572,20 @@ def main() -> None:
                     prefix="panel-gemini-",
                 ) as tmp:
                     result = run_step(step, Path(tmp), log)
+            elif step.name == "techqc":
+                report = qc / "techqc.json"
+                before = file_stamp(report)
+                result = run_step(step, WORK, log)
+                result["reported"] = (
+                    result.get("returncode") == 1
+                    and file_stamp(report) not in (None, before)
+                )
             else:
                 result = run_step(step, WORK, log)
             results.append(result)
     finally:
-        card = merge_scorecard(args.version, args.vs, WORK, EXPORTS)
+        card = merge_scorecard(args.version, args.vs, WORK, EXPORTS,
+                               results)
         card["steps"] = results
         scorecard = qc / "scorecard.json"
         scorecard.write_text(

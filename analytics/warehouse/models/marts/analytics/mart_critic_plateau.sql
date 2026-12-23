@@ -14,6 +14,7 @@ WITH headline_scores AS (
         s.critic_id,
         s.score_category,
         s.score,
+        c.higher_is_better,
     FROM {{ ref('fct_critic_scores') }} AS s
     INNER JOIN {{ ref('dim_score_category') }} AS c
         ON s.score_category = c.score_category
@@ -62,16 +63,20 @@ plateau AS (
             PARTITION BY h.critic_id, h.score_category
             ORDER BY v.version_number
         ) AS previous_scored_score,
-        MAX(h.score) OVER (
-            PARTITION BY h.critic_id, h.score_category
-            ORDER BY v.version_number
-            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-        ) AS best_score_so_far,
+        CASE
+            WHEN h.higher_is_better THEN MAX(h.score) OVER scores_so_far
+            ELSE MIN(h.score) OVER scores_so_far
+        END AS best_score_so_far,
     FROM headline_scores AS h
     INNER JOIN versions AS v
         ON h.version_id = v.version_id
     INNER JOIN critics AS c
         ON h.critic_id = c.critic_id
+    WINDOW scores_so_far AS (
+        PARTITION BY h.critic_id, h.score_category
+        ORDER BY v.version_number
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    )
 )
 
 SELECT

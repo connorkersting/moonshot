@@ -1,6 +1,7 @@
 """parse_codex must count only Codex requests made while the run was going.
 
-Writes invented rollout files to a temporary folder. No real Codex log and no .env is read.
+Writes invented rollout files to a temporary folder. No real Codex log is read. Importing
+parse_sessions loads common.py, which reads analytics/.env when that file exists.
 Run: python -B -m unittest discover -s analytics/ingest -p "test_*.py"
 """
 

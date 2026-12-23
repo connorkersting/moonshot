@@ -1,7 +1,8 @@
 """progress_scores must date a row logged after midnight on the next day, not on the run's start date.
 
 Invented score tables only, except the last test, which feeds the committed clock times back in and
-expects the committed dates. No .env is read.
+expects the committed dates. Importing parse_artifacts loads common.py, which reads analytics/.env
+when that file exists.
 Run: python -B -m unittest discover -s analytics/ingest -p "test_*.py"
 """
 

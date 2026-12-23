@@ -300,8 +300,9 @@ def blank_unfinished(
 ) -> None:
     """Blank the fields of every step that has no result from this run.
 
-    techqc exits 1 when it finds a fault, so a non-zero step that wrote its
-    report in this run ("reported") still counts.
+    techqc exits 1 when it finds a fault, so that exit with a report written
+    in this run ("reported") still counts. Its exit 2 means it could not
+    analyse the file, which is no result.
     """
     rows = {row["step"]: row for row in results}
     for step, fields in STEP_FIELDS.items():
@@ -310,7 +311,7 @@ def blank_unfinished(
             continue
         if any(card[field] is not None for field in fields):
             errors.append(f"{step}: {row['status']} in this run; "
-                          "the earlier result is not merged")
+                          "the report on disk is not merged")
         for field in fields:
             card[field] = None
 
@@ -575,7 +576,10 @@ def main() -> None:
                 report = qc / "techqc.json"
                 before = file_stamp(report)
                 result = run_step(step, WORK, log)
-                result["reported"] = file_stamp(report) not in (None, before)
+                result["reported"] = (
+                    result.get("returncode") == 1
+                    and file_stamp(report) not in (None, before)
+                )
             else:
                 result = run_step(step, WORK, log)
             results.append(result)

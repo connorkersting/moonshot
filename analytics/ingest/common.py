@@ -44,8 +44,9 @@ def load_dotenv(path: Path | None = None) -> None:
 # Read analytics/.env before the constants below, so a setting kept there reaches them.
 load_dotenv()
 
-# ANALYTICS_RAW_DIR lets reconcile.py write a second copy for the idempotence check.
-RAW_DIR = Path(os.environ.get("ANALYTICS_RAW_DIR") or (ANALYTICS_DIR / "data" / "raw"))
+# ANALYTICS_RAW_DIR lets reconcile.py write a second copy for the idempotence check. It is made
+# absolute because reconcile.py starts the parsers in another working folder.
+RAW_DIR = Path(os.environ.get("ANALYTICS_RAW_DIR") or (ANALYTICS_DIR / "data" / "raw")).resolve()
 LOCAL_TZ = ZoneInfo("America/New_York")
 # Two requests closer than this belong to one stretch of active work.
 ACTIVE_GAP_MINUTES = float(os.environ.get("ACTIVE_GAP_MINUTES", "5"))

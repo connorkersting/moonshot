@@ -150,6 +150,14 @@ class PanelScorecard(unittest.TestCase):
         self.assertEqual(card["techqc_status"], "FAIL")
         self.assertEqual(card["errors"], [])
 
+    def test_techqc_that_could_not_analyse_the_file_is_blank(self) -> None:
+        card = self.run_panel(
+            {"techqc": 2},
+            techqc={"flags": ["Analysis error: invented"], "status": "FAIL"})
+        self.assertIsNone(card["techqc_flags"])
+        self.assertIsNone(card["techqc_status"])
+        self.assertIn("techqc: failed", card["errors"][0])
+
 
 if __name__ == "__main__":
     unittest.main()

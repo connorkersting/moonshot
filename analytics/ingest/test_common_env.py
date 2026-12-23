@@ -24,7 +24,9 @@ if importlib.util.find_spec("pandas") is None:
     sys.modules["pandas"] = types.ModuleType("pandas")
 sys.path.insert(0, sys.argv[1])
 import common
-print(json.dumps([common.SESSION_GAP_HOURS, common.ACTIVE_GAP_MINUTES, common.RAW_DIR.name]))
+raw = common.RAW_DIR
+print(json.dumps([common.SESSION_GAP_HOURS, common.ACTIVE_GAP_MINUTES,
+                  raw.name if raw.is_absolute() else f"relative: {raw}"]))
 """
 
 
@@ -52,8 +54,9 @@ class DotenvReachesConstants(unittest.TestCase):
         self.assertEqual(constants(text), [11.0, 7.0, "elsewhere"])
 
     def test_a_shell_value_wins_over_the_file(self) -> None:
-        text = "SESSION_GAP_HOURS=11\nACTIVE_GAP_MINUTES=7\n"
-        self.assertEqual(constants(text, SESSION_GAP_HOURS="2"), [2.0, 7.0, "raw"])
+        text = "SESSION_GAP_HOURS=11\nACTIVE_GAP_MINUTES=7\nANALYTICS_RAW_DIR=elsewhere\n"
+        shell = {"SESSION_GAP_HOURS": "2", "ANALYTICS_RAW_DIR": "run2"}
+        self.assertEqual(constants(text, **shell), [2.0, 7.0, "run2"])
 
     def test_empty_values_keep_the_defaults(self) -> None:
         self.assertEqual(constants("SESSION_GAP_HOURS=\nACTIVE_GAP_MINUTES=\n"), [3.0, 5.0, "raw"])

@@ -49,6 +49,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: loop unit tests
+        run: python -B -m unittest discover -s pipeline/loop -p "test_*.py"
+
       # Both import only the standard library and work in a temp folder.
       # panel.py --selftest is left out: it reads build.py next to itself, which is the
       # layout of the run's work folder, not of this repo.

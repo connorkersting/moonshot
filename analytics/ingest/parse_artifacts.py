@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from common import (
@@ -185,13 +185,20 @@ def progress_scores(progress: Path) -> tuple[dict[int, dict[str, tuple[float | N
     norm = [h.lower() for h in header[:11]]
     if norm != PROGRESS_SCORE_HEADER:
         raise SchemaDriftError("PROGRESS.md", "score table header", str(PROGRESS_SCORE_HEADER), str(norm))
+    log_day = date.fromisoformat(start_date) if start_date else None
+    previous_clock = ""
     for row in rows:
         m = re.match(r"v(\d+)(?:\s*\((\d{2}:\d{2})\))?", row[0])
         if not m:
             continue
         version = int(m.group(1))
-        if m.group(2) and start_date:
-            logged[version] = f"{start_date}T{m.group(2)}:00"
+        if m.group(2) and log_day:
+            # The table holds clock times only and rows are added in time order, so a clock
+            # that goes backwards means the run passed midnight.
+            if m.group(2) < previous_clock:
+                log_day += timedelta(days=1)
+            previous_clock = m.group(2)
+            logged[version] = f"{log_day.isoformat()}T{m.group(2)}:00"
         cells = {}
         for cat, cell in zip(PROGRESS_SCORE_HEADER[1:], row[1:11]):
             value = num(cell)

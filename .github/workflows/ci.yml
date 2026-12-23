@@ -1,7 +1,7 @@
 name: CI
 
 # Four checks that need no media, no Blender, no ffmpeg and no secrets:
-#   python    - every .py under pipeline/ and analytics/ byte-compiles
+#   python    - every .py under pipeline/, analytics/ and showcase/ byte-compiles
 #   selftests - the standard-library self-tests of the loop's snapshot and provenance code
 #   scrub     - no media files, personal paths, e-mail addresses or key-shaped strings are tracked
 #   dbt       - the warehouse builds from the committed CSVs in analytics/data/raw
@@ -34,8 +34,8 @@ jobs:
 
       # Compiling needs only the standard library. Imports such as bpy, librosa or
       # numpy are not resolved by compileall, so nothing else is installed.
-      - name: Byte-compile pipeline/ and analytics/
-        run: python -m compileall -q pipeline analytics
+      - name: Byte-compile pipeline/, analytics/ and showcase/
+        run: python -m compileall -q pipeline analytics showcase
 
   selftests:
     name: Self-tests

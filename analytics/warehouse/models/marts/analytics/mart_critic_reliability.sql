@@ -41,16 +41,27 @@ vectors AS (
         version_id
 ),
 
+vector_counts AS (
+    SELECT
+        critic_id,
+        score_vector,
+        headline_score,
+        n_categories,
+        COUNT(*) OVER (PARTITION BY critic_id, score_vector) AS n_same_vector,
+    FROM vectors
+),
+
 critic_spread AS (
     SELECT
         critic_id,
         COUNT(*) AS n_versions_scored,
         COUNT(DISTINCT score_vector) AS n_distinct_vectors,
+        COUNT(*) FILTER (WHERE n_same_vector > 1) AS n_versions_sharing_a_vector,
         MAX(n_categories) AS categories_per_version,
         MIN(headline_score) AS overall_min,
         MAX(headline_score) AS overall_max,
         STDDEV_SAMP(headline_score) AS overall_stddev,
-    FROM vectors
+    FROM vector_counts
     GROUP BY critic_id
 ),
 
@@ -91,8 +102,8 @@ SELECT
     sp.n_versions_scored,
     sp.n_distinct_vectors,
     sp.categories_per_version,
-    sp.n_versions_scored - sp.n_distinct_vectors AS n_versions_sharing_a_vector,
-    sp.n_versions_scored > sp.n_distinct_vectors AS observed_identical_vectors,
+    sp.n_versions_sharing_a_vector,
+    sp.n_versions_sharing_a_vector > 0 AS observed_identical_vectors,
     sp.overall_min,
     sp.overall_max,
     sp.overall_max - sp.overall_min AS overall_range,

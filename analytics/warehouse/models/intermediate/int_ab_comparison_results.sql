@@ -1,4 +1,5 @@
 -- Tallies each blind A/B comparison from the newer version's side.
+-- The confident counts are NULL when no vote in the comparison carries a confidence rank.
 
 WITH ab_votes AS (
     SELECT
@@ -28,8 +29,14 @@ comparison_tallies AS (
         COUNT(*) FILTER (WHERE newer_outcome = 'loss') AS newer_section_losses,
         COUNT(*) FILTER (WHERE is_tie) AS section_ties,
         COUNT(*) FILTER (WHERE is_marginal) AS marginal_picks,
-        COUNT(*) FILTER (WHERE newer_outcome = 'win' AND confidence_rank >= 2.5) AS newer_confident_wins,
-        COUNT(*) FILTER (WHERE newer_outcome = 'loss' AND confidence_rank >= 2.5) AS newer_confident_losses,
+        CASE
+            WHEN COUNT(confidence_rank) > 0
+                THEN COUNT(*) FILTER (WHERE newer_outcome = 'win' AND confidence_rank >= 2.5)
+        END AS newer_confident_wins,
+        CASE
+            WHEN COUNT(confidence_rank) > 0
+                THEN COUNT(*) FILTER (WHERE newer_outcome = 'loss' AND confidence_rank >= 2.5)
+        END AS newer_confident_losses,
     FROM ab_votes
     GROUP BY evaluation_id
 ),

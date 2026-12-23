@@ -56,6 +56,9 @@ jobs:
         run: python -B pipeline/loop/eval_snapshot.py --selftest
       - name: provenance self-test
         run: python -B pipeline/loop/provenance.py --selftest
+      # Standard library only: the tests stub pandas when it is not installed.
+      - name: ingest tests
+        run: python -B -m unittest discover -s analytics/ingest -p "test_*.py"
 
   scrub:
     name: No media, personal paths or keys

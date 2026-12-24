@@ -16,12 +16,16 @@ import sys
 import tempfile
 from pathlib import Path
 
+# First byte of a user name: a-z, 0-9, _ or any byte that is not ASCII, such as an accented letter.
+# So "/home/" before an ellipsis character is a hit too: better a false alarm than a missed name.
+NAME = r"([a-z0-9_]|[^[:cntrl:] -~])"
+
 # Matched without regard to case. "app[d]ata" keeps this file from matching itself.
 PATTERN = "|".join(
     [
         r"[A-Z]:[\\/]+Users[\\/]",
-        r"/Users/[a-z0-9_]",
-        r"/home/[a-z0-9_]",
+        rf"/Users/{NAME}",
+        rf"/home/{NAME}",
         r"app[d]ata",
         r"@gmail\.com",
         # Not \b: git grep -E on macOS reads it as a plain "b" and misses every key.
@@ -74,6 +78,13 @@ MUST_HIT = {
     "linux name starts with an underscore": f"/{H}/_someone/x",
     "linux": f"/{H}/someone/x",
     "linux upper-case": f"/{H.upper()}/someone/x",
+    # On Linux a UTF-8 locale folds the first two to "s" and "i"; matching bytes, NAME must catch them.
+    "linux name starts with a long s": f"/{H}/\u017fomeone/x",
+    "linux name starts with a dotless i": f"/{H}/\u0131da/x",
+    "linux name starts with an accented letter": f"/{H}/\u00e9lodie/x",
+    "mac name starts with a long s": f"/{U}/\u017fomeone/x",
+    "mac name starts with a dotless i": f"/{U}/\u0131da/x",
+    "mac name starts with an accented letter": f"/{U}/\u00e9lodie/x",
     "app data": "App" + "Data",
     "app data lower-case": "app" + "data",
     "e-mail": "someone@" + "gmail.com",
@@ -84,6 +95,7 @@ MUST_HIT = {
     # "\udce9" is written as the single byte 0xE9: Latin-1 text, not valid UTF-8.
     "sk key right after a Latin-1 byte": f"caf\udce9{SK}",
     "mac path later on a line with a Latin-1 byte": f"caf\udce9 /{U}/someone/x",
+    "linux name starts with a Latin-1 byte": f"/{H}/\udce9lodie/x",
     "google key": "AI" + "za" + "b2" * 17,
     "github token": "gh" + "p_" + "c3" * 18,
 }
@@ -91,6 +103,7 @@ MUST_PASS = {
     "prose": f"most {L}/viewers watch at {H}/work",
     "relative path": "docs/users.md and analytics/data/raw",
     "environment variable": "%USERPROFILE% and ~/venvs",
+    "placeholder home paths": f"/{H}/<name>, /{U}/$USER, /{H}/ and /{H}/\tx",
     "drive path outside a home folder": "D:/media/renders and C:\\tools\\bin",
     "hyphenated word": "task-based, risk-adjusted-and-hedged-portfolio-weights",
 }
